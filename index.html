@@ -236,9 +236,9 @@
   #fslot.on{opacity:1}
   #fslot b{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px}
   @media (min-width:900px){#close h2,#close .note{max-width:min(1000px,calc(100% - 340px))}}
-  @media (max-width:899px){#llayer{display:none}#fslot{position:relative;right:auto;top:auto;margin:30px 0 0 -30px;width:150px;height:110px;opacity:1;background:url(img/peacock.svg?v=1) center/100px auto no-repeat}#fslot b{display:none}}
+  @media (max-width:899px){#llayer{display:none}#fslot{position:relative;right:auto;top:auto;margin:30px 0 0 -30px;width:150px;height:110px;opacity:1;background:url(img/peacock.png?v=2) center/100px auto no-repeat}#fslot b{display:none}}
   html.st #llayer{display:none}
-  html.st #fslot{opacity:1;background:url(img/peacock.svg?v=1) center/130px auto no-repeat}
+  html.st #fslot{opacity:1;background:url(img/peacock.png?v=2) center/130px auto no-repeat}
   @media (max-width:899px){html.st #fslot{background-size:100px auto}}
   /* Kyle's lane: on desktop the content stops short of the peacock's own column, so it never covers words or photos */
   #lhome{display:block;width:130px;height:130px;margin:14px 0 0 0;pointer-events:none}
@@ -255,7 +255,7 @@
 </style>
 </head>
 <body>
-<canvas id="featherfx" aria-hidden="true"></canvas><div id="llayer" aria-hidden="true"><div id="leaf"><div class="bank"><img class="fr on" src="img/peacock.svg?v=1" alt=""><img class="fr" src="img/peacock-up.svg?v=1" alt=""><img class="fr" src="img/peacock-down.svg?v=1" alt=""></div></div></div>
+<canvas id="featherfx" aria-hidden="true"></canvas><div id="llayer" aria-hidden="true"><div id="leaf"><div class="bank"><img class="fr on" src="img/peacock.png?v=2" alt=""></div></div></div>
 <div class="bar"><span>Sri Lanka<span class="x">×</span>Callie Rounds</span><span class="pct"><i></i><span id="pctv">0%</span></span></div>
 
 <!-- 01 hero -->
@@ -327,7 +327,7 @@
     <h2 class="r d1">The <span class="it">rainforest canyon.</span></h2>
     <p class="line r d2">Abseiling down waterfalls, jumping into jungle pools and rafting the rapids of the Kelani River at Kitulgala, one of the more extreme experiences Sri Lanka can offer.</p>
   </div>
-  <div class="frame"><img data-face="0.65 0.11 0.75 0.27" src="img/c2.jpg?v=1" alt="Callie in canyoning gear with her arms open on a rock ledge above a jungle pool at Kitulgala" loading="lazy"><div class="cover"></div></div>
+  <div class="frame"><img data-face="0.65 0.11 0.75 0.27" src="img/c2.jpg?v=2" alt="Callie in canyoning gear with her arms open on a rock ledge above a jungle pool at Kitulgala" loading="lazy"><div class="cover"></div></div>
 </section>
 
 <section class="slide shot" id="c3">
@@ -336,7 +336,7 @@
     <h2 class="r d1">The Sri Lanka <span class="it">film.</span></h2>
     <p class="line r d2">A short cinematic film of Sri Lanka through an adventurer's eyes, from sunrise over Sigiriya to the tea hills of Ella, in the spirit of our Jordan film.</p>
   </div>
-  <div class="frame"><img data-face="0.15 0.18 0.27 0.33" src="img/c3.jpg?v=1" alt="Callie among the tea bushes above the Nine Arch Bridge near Ella, with a blue train crossing" loading="lazy"><div class="cover"></div></div>
+  <div class="frame"><img data-face="0.15 0.18 0.27 0.33" src="img/c3.jpg?v=2" alt="Callie among the tea bushes above the Nine Arch Bridge near Ella, with a blue train crossing" loading="lazy"><div class="cover"></div></div>
 </section>
 
 <!-- 08 rates -->
@@ -464,14 +464,14 @@
       cx+=(tx-cx)*f;cy+=(ty-cy)*f;cs+=(ts-cs)*f;
       fl.style.opacity=e.toFixed(3);
       fl.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) scale('+cs.toFixed(3)+')';
-      /* slow steady wingbeat, one every 2 s */
+      /* one painted frame (both wings spread); a slow 2 s breath in the wings instead of frame swaps */
       var ph=((now-t0)%2000)/2000,fi=ph<.25?1:ph<.5?0:ph<.75?2:0;if(fi>=frs.length)fi=0;
       if(fi!==curF){frs[curF].classList.remove('on');frs[fi].classList.add('on');curF=fi}
       /* the art faces left: face the way it flies (right = mirrored), then into the page once it is gliding down the lane */
       var dx=lastX===null?0:cx-lastX;lastX=cx;
       var want=dx>.5?-1:(dx<-.5||leave>.95)?1:face;face+=(want-face)*.08;
       var fs=Math.abs(face)<.15?(face<0?-.15:.15):face;
-      bank.style.transform='scaleX('+fs.toFixed(3)+') rotate('+(Math.sin(now/2600)*2).toFixed(1)+'deg)';
+      var wb=1-.05*(.5+.5*Math.sin((now-t0)/2000*Math.PI*2));bank.style.transform='scaleX('+fs.toFixed(3)+') scaleY('+wb.toFixed(3)+') rotate('+(Math.sin(now/2600)*2).toFixed(1)+'deg)';
       pad.classList.toggle('on',k>.98);
       if(k>=.999&&!landed){landed=true;puff(s.x,s.y)}
       if(k<.9&&landed)landed=false;
